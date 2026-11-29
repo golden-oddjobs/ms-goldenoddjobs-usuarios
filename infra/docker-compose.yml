@@ -1,5 +1,7 @@
 services:
   ms-goldenoddjobs-solicitudes:
+    # Comes back by itself after the Learner Lab restarts the instance
+    restart: unless-stopped
     build: ../../ms-goldenoddjobs-solicitudes
     ports:
       - "8081:8081"
@@ -15,6 +17,8 @@ services:
       EVENTS_ENABLED: ${EVENTS_ENABLED:-false}
 
   ms-goldenoddjobs-usuarios:
+    # Comes back by itself after the Learner Lab restarts the instance
+    restart: unless-stopped
     build: ..
     ports:
       - "8082:8082"
@@ -27,8 +31,12 @@ services:
       COGNITO_APP_CLIENT_ID: ${COGNITO_APP_CLIENT_ID}
       CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-http://localhost:5173}
       API_SECRET: ${API_SECRET}
+      KAFKA_BOOTSTRAP_SERVERS: ${KAFKA_BOOTSTRAP_SERVERS:-}
+      EVENTS_ENABLED: ${EVENTS_ENABLED:-false}
 
   ms-goldenoddjobs-bff:
+    # Comes back by itself after the Learner Lab restarts the instance
+    restart: unless-stopped
     build: ../../ms-goldenoddjobs-bff
     ports:
       - "8083:8083"
@@ -52,3 +60,5 @@ services:
       RABBITMQ_USER: ${RABBITMQ_USER:-guest}
       RABBITMQ_PASSWORD: ${RABBITMQ_PASSWORD:-guest}
       RABBITMQ_SSL: ${RABBITMQ_SSL:-false}
+      KAFKA_BOOTSTRAP_SERVERS: ${KAFKA_BOOTSTRAP_SERVERS:-}
+      EVENTS_ENABLED: ${EVENTS_ENABLED:-false}
