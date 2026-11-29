@@ -11,6 +11,8 @@ services:
       COGNITO_USER_POOL_ID: ${COGNITO_USER_POOL_ID}
       COGNITO_APP_CLIENT_ID: ${COGNITO_APP_CLIENT_ID}
       API_SECRET: ${API_SECRET}
+      KAFKA_BOOTSTRAP_SERVERS: ${KAFKA_BOOTSTRAP_SERVERS:-}
+      EVENTS_ENABLED: ${EVENTS_ENABLED:-false}
 
   ms-goldenoddjobs-usuarios:
     build: ..

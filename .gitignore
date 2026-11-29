@@ -6,3 +6,6 @@ target/
 .env
 *.log
 .DS_Store
+
+# Llaves SSH de AWS: nunca al repo
+*.pem
