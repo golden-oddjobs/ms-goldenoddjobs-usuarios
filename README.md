@@ -47,6 +47,8 @@ El grupo `ADMIN` nunca se asigna por API: se crea a mano en la consola de Cognit
 
 ## `infra/`: los servicios de la EC2 apps
 
+[`golden-oddjobs-infra`](https://github.com/golden-oddjobs/golden-oddjobs-infra) genera el `.env` desde SSM Parameter Store al arrancar la EC2. Los servicios usan el rol de la instancia, sin claves de AWS.
+
 `infra/docker-compose.yml` levanta `ms-goldenoddjobs-solicitudes` (8081), `ms-goldenoddjobs-usuarios` (8082) y `ms-goldenoddjobs-bff` (8083), todos con `restart: unless-stopped`. Los repos se clonan juntos en `~/golden-oddjobs/` y el `.env` (ver `infra/.env.example`) vive junto al compose.
 
 ```bash
